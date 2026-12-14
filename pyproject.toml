@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "go2-object-navigation"
+version = "1.0.0"
+description = "A Unitree Go2 walks to a named object using a pretrained navigation model, LiDAR checks and a bounded episode policy"
+requires-python = ">=3.10"
+# Developed and run on the robot with Python 3.12, numpy 1.26, scipy 1.15 and opencv-python 4.11.
+dependencies = ["numpy>=1.26", "scipy>=1.11", "opencv-python>=4.8,<4.14", "PyYAML>=6.0", "Pillow>=10.0", "psutil>=5.9", "jsonschema>=4.20"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+# Live Go2 sensors. The robot SDK (unitree_sdk2_python) is installed separately; see the README.
+go2 = ["cyclonedds==0.10.2", "av==17.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+go2_perception = ["vln/schemas/*.json", "vln/*.html", "vln/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "scripts", "hardware"]
+markers = ["hardware: needs a live Go2; skipped unless GO2_HARDWARE=1", "model_integration: needs the local LightNav-0 weights"]
